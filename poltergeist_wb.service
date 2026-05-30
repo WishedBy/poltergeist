@@ -1,0 +1,23 @@
+[Unit]
+Description=Poltergeist
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=poltergeist_wb
+Group=poltergeist_wb
+WorkingDirectory=/home/poltergeist_wb
+ExecStart=/usr/local/bin/poltergeist
+Restart=on-failure
+RestartSec=5s
+Environment=POLTERGEIST_CONFIG=/etc/poltergeist_wb/config.toml
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/poltergeist_wb
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
